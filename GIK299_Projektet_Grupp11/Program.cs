@@ -6,7 +6,16 @@
         {
             int menuState = (int)MenuState.MainMenu;
 
+            //Skapar de olika tjänsterna
+            Service basicService = new Service("Basservice", 600, 30, "En snabb genomgång för att cykeln ska vara säker att använda.\n- Säkerhetskontroll av ram, gaffel, hjul och bromsar.\n- Justering av bromsar.\n- Justering av växlar.\n- Kontroll och pumpning av däck.\n- Smörjning av kedja.");
+            Service standardService = new Service("Standarsservice", 1400, 60, "Den vanliga årliga servicen. Allt i basservice, samt:\n- Rengörning av drivlina (kedja, kasett, drev).\n- Mätning av kedjeslitage.\n- Kontroll av bromsbelägg.\n- Riktning av hjul.\n -Justering av lagerspel i nav och styrlager.");
+            Service premiumService = new Service("Premiumservice", 2000, 90, "En grundlig service för cykel som används mycket. Allt i standarsservice, samt:\n- Drivlinan monteras av och rengörs.\n- Lagren i nav, styrlager och vevlager rengörs och får nytt fett.\n- Byte av växel- och bromsvajrar.\n- Luftning av hydraliska bromsar.\n- Tvätt av cykeln.");
+            Service eBikeService = new Service("Elcykeluppdatering", 500, 30, "Service ac elsystemet. Gäller bara elcyklar.\n- Uppdatering av programvara för motor och display.\n- Avläsning av felkoder.\n- Diagnos av batteri.\n- Kontroll av kontakter och kablage.");
 
+            //Bara en test writeline för att kontrollera att den skriver ut rätt.
+            Console.WriteLine($"Typ av service: {basicService.ServiceName}. Kostnad: {basicService.Cost} kr. Tidsåtgång: {basicService.Duration} minuter.\nBeskrivning:{basicService.Description}");
+
+            //Mainmeny
             Console.WriteLine("Välkommen till cykelverkstaden.\nVänligen välj ett alternativ nedan.");
             Console.WriteLine($"{(int)MenuChoice.SelectRepairs}. Välj reparation");
             Console.WriteLine($"{(int)MenuChoice.ViewHistory}. Se historik");
@@ -16,6 +25,7 @@
             int menuChoice = Convert.ToInt32(userInput);
 
 
+            //Switch för de olika menyvalen.
             switch (menuChoice)
             {
                 case (int)MenuChoice.SelectRepairs:
@@ -33,10 +43,10 @@
             if (menuState == (int)MenuState.ServiceMenu)
             {
                 Console.WriteLine("Här är alla de reparationer som erbjuds");
-                Console.WriteLine($"{(int)MenuChoice.BasicService}. Bas service.");
-                Console.WriteLine($"{(int)MenuChoice.StandardService}. Standard service.");
-                Console.WriteLine($"{(int)MenuChoice.PremiumService}. Premium service.");
-                Console.WriteLine($"{(int)MenuChoice.EBikeService}. Elcykel service.");
+                Console.WriteLine($"{(int)MenuChoice.BasicService}. Basservice.");
+                Console.WriteLine($"{(int)MenuChoice.StandardService}. Standardservice.");
+                Console.WriteLine($"{(int)MenuChoice.PremiumService}. Premiumservice.");
+                Console.WriteLine($"{(int)MenuChoice.EBikeService}. Elcykelservice.");
                 Console.WriteLine($"{(int)MenuChoice.Back_ServiceMenu}. Backa.");
                 userInput = Console.ReadLine();
                 menuChoice = Convert.ToInt32(userInput);
@@ -44,17 +54,17 @@
                 switch (menuChoice)
                 {
                     case 1:
-                        Console.WriteLine("Du har valt bas service.");
+                        Console.WriteLine("Du har valt basservice.");
                         break;
 
                     case 2:
                         Console.WriteLine("Du har valt standardservice.");
                         break;
                     case 3:
-                        Console.WriteLine("Du har valt premium service.");
+                        Console.WriteLine("Du har valt premiumservice.");
                         break;
                     case 4:
-                        Console.WriteLine("Du har valt elcykel service.");
+                        Console.WriteLine("Du har valt elcykelservice.");
                         break;
                     case 5:
                         Console.WriteLine("Backa.");
