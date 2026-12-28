@@ -8,11 +8,15 @@ namespace GIK299_Projektet_Grupp11
     {
         public string ServiceName { get; set; }
         public decimal Cost { get; set; }
-        public int Duration { get; set; }
+        public TimeSpan Duration { get; set; }
         public string Description { get; set; }
 
+        public static int BasicTime = 30;
+        public static int StandardTime = 60;
+        public static int PremiumTime = 90;
+        public static int EBikeTime = 30;
 
-        public Service(string service, decimal cost, int duration, string descripton )
+        public Service(string service, decimal cost, TimeSpan duration, string descripton )
         {
             ServiceName = service;
             Cost = cost;
