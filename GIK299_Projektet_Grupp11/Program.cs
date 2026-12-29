@@ -13,117 +13,141 @@ namespace GIK299_Projektet_Grupp11
             //Menyvariabler
             int menuState = (int)MenuState.MainMenu;
 
-            
+
 
             //Skapar de olika tjänsterna
             string description = "En snabb genomgång för att cykeln ska vara säker att använda.\n- Säkerhetskontroll av ram, gaffel, hjul och bromsar.\n- Justering av bromsar.\n- Justering av växlar.\n- Kontroll och pumpning av däck.\n- Smörjning av kedja.";
-            Service basicService = new Service("Basservice", 600, TimeSpan.FromMinutes(Service.BasicTime) , description);
+            string shortDescription = "Grundläggande säkerhetskontroll med justering av bromsar och växlar, pumpning av däck och smörjning av kedjan.";
+            Service basicService = new Service("Basservice", 600, TimeSpan.FromMinutes(Service.BasicTime), description, shortDescription);
             description = "Den vanliga årliga servicen. Allt i basservice, samt:\n- Rengörning av drivlina (kedja, kasett, drev).\n- Mätning av kedjeslitage.\n- Kontroll av bromsbelägg.\n- Riktning av hjul.\n -Justering av lagerspel i nav och styrlager.";
-            Service standardService = new Service("Standarsservice", 1400, TimeSpan.FromMinutes(Service.StandardTime), description);
+            shortDescription = "Årlig service med basservice, rengöring av drivlina, kontroll av kedja och bromsbelägg, hjulriktning samt lagerjustering.";
+            Service standardService = new Service("Standarsservice", 1400, TimeSpan.FromMinutes(Service.StandardTime), description, shortDescription);
             description = "En grundlig service för cykel som används mycket. Allt i standarsservice, samt:\n- Drivlinan monteras av och rengörs.\n- Lagren i nav, styrlager och vevlager rengörs och får nytt fett.\n- Byte av växel- och bromsvajrar.\n- Luftning av hydraliska bromsar.\n- Tvätt av cykeln.";
-            Service premiumService = new Service("Premiumservice", 2000, TimeSpan.FromMinutes(Service.PremiumTime), description);
+            shortDescription = "Omfattande service som inkluderar allt i StandardService samt grundlig rengöring av drivlina och lager, vajerbyte, bromsluftning och cykeltvätt. Kostnad för vajrar tillkommer.";
+            Service premiumService = new Service("Premiumservice", 2000, TimeSpan.FromMinutes(Service.PremiumTime), description, shortDescription);
             description = "Service av elsystemet. Gäller bara elcyklar.\n- Uppdatering av programvara för motor och display.\n- Avläsning av felkoder.\n- Diagnos av batteri.\n- Kontroll av kontakter och kablage.";
-            Service eBikeService = new Service("Elcykeluppdatering", 500, TimeSpan.FromMinutes(Service.EBikeTime), description);
+            shortDescription = "Service av elcykelns elsystem med programuppdatering, felkodsläsning, batteridiagnos och kontroll av kablage.";
+            Service eBikeService = new Service("Elcykeluppdatering", 500, TimeSpan.FromMinutes(Service.EBikeTime), description, shortDescription);
 
+            List<Service> serviceList = new List<Service> { basicService, standardService, premiumService, eBikeService };
 
-
-            //Mainmeny
-            Console.WriteLine("Välkommen till cykelverkstaden.\nVänligen välj ett alternativ nedan.");
-            Console.WriteLine($"{(int)MenuChoice.SelectRepairs}. Välj reparation");
-            Console.WriteLine($"{(int)MenuChoice.ViewHistory}. Se historik");
-            Console.WriteLine($"{(int)MenuChoice.StaffLogin}. Personalinloggning");
-            Console.WriteLine($"{(int)MenuChoice.Quit}. Avsluta program.");
-            string userInput = Console.ReadLine();
-            int menuChoice = Convert.ToInt32(userInput);
-
-
-            //Switch för de olika menyvalen.
-            switch (menuChoice)
+            while (true)
             {
-                case (int)MenuChoice.SelectRepairs:
-                    menuState = (int)MenuState.ServiceMenu;
+                //Mainmeny
+                Console.WriteLine("Välkommen till cykelverkstaden.\nVänligen välj ett alternativ nedan.");
+                Console.WriteLine($"{(int)MenuChoice.SelectRepairs}. Välj reparation");
+                Console.WriteLine($"{(int)MenuChoice.RepairInfo}. Visa servicemeny");
+                Console.WriteLine($"{(int)MenuChoice.ViewHistory}. Se historik");
+                Console.WriteLine($"{(int)MenuChoice.StaffLogin}. Personalinloggning");
+                Console.WriteLine($"{(int)MenuChoice.Quit}. Avsluta program.");
+                string userInput = Console.ReadLine();
+                int menuChoice = Convert.ToInt32(userInput);
 
-                    break;
-                case 2:
 
-                    break;
-
-                default:
-                    break;
-            }
-
-            if (menuState == (int)MenuState.ServiceMenu)
-            {
-                Console.WriteLine("Här är alla de reparationer som erbjuds");
-                Console.WriteLine($"{(int)MenuChoice.BasicService}. Basservice.");
-                Console.WriteLine($"{(int)MenuChoice.StandardService}. Standardservice.");
-                Console.WriteLine($"{(int)MenuChoice.PremiumService}. Premiumservice.");
-                Console.WriteLine($"{(int)MenuChoice.EBikeService}. Elcykelservice.");
-                Console.WriteLine($"{(int)MenuChoice.Back_ServiceMenu}. Backa.");
-                userInput = Console.ReadLine();
-                menuChoice = Convert.ToInt32(userInput);
-
+                //Switch för de olika menyvalen.
                 switch (menuChoice)
                 {
-                    case 1:
-                        Console.WriteLine("Du har valt basservice.");
+                    case (int)MenuChoice.SelectRepairs:
+                        menuState = (int)MenuState.ServiceMenu;
 
-                        bool chosenEBikeInput = EBikeCheck();
+                        break;
+                    case (int)MenuChoice.RepairInfo:
 
-                        var (chosenDate, chosenTime) = GetDate(Service.BasicTime);
+                        Console.WriteLine();
+                        for (int i = 0; i < serviceList.Count; i++)
+                        {
+                            Console.WriteLine($"{serviceList[i].ServiceName}.\n{serviceList[i].Description}\n- Pris: {serviceList[i].Cost} kronor.\n\n ");
+                        }
 
-                        chosenDate = chosenDate.Date.Add(chosenTime.ToTimeSpan());
-
-                        //Skapa ordern i en lista
-                        Order order = new Order(basicService, chosenDate, TimeSpan.FromMinutes(Service.BasicTime), chosenEBikeInput);
-                        Console.WriteLine(order);
                         break;
 
-                    case 2:
-                        Console.WriteLine("Du har valt standardservice.");
-                        chosenEBikeInput = EBikeCheck();
-
-                        (chosenDate, chosenTime) = GetDate(Service.StandardTime);
-
-                        chosenDate = chosenDate.Date.Add(chosenTime.ToTimeSpan());
-
-                        //Skapa ordern i en lista
-                        order = new Order(standardService, chosenDate, TimeSpan.FromMinutes(Service.StandardTime), chosenEBikeInput);
-                        Console.WriteLine(order);
-                        break;
-                    case 3:
-                        Console.WriteLine("Du har valt premiumservice.");
-                        chosenEBikeInput = EBikeCheck();
-
-                        (chosenDate, chosenTime) = GetDate(Service.PremiumTime);
-
-                        chosenDate = chosenDate.Date.Add(chosenTime.ToTimeSpan());
-
-                        //Skapa ordern i en lista
-                        order = new Order(premiumService, chosenDate, TimeSpan.FromMinutes(Service.PremiumTime), chosenEBikeInput);
-                        Console.WriteLine(order);
-                        break;
-                    case 4:
-                        Console.WriteLine("Du har valt elcykelservice.");
-                        
-
-                        (chosenDate, chosenTime) = GetDate(Service.EBikeTime);
-
-                        chosenDate = chosenDate.Date.Add(chosenTime.ToTimeSpan());
-
-                        //Skapa ordern i en lista
-                        order = new Order(eBikeService, chosenDate, TimeSpan.FromMinutes(Service.EBikeTime), false);
-                        Console.WriteLine(order);
-                        break;
-                    case 5:
-                        Console.WriteLine("Backa.");
-                        break;
                     default:
                         break;
                 }
-            }
 
-            userInput = Console.ReadLine();
+                if (menuState == (int)MenuState.ServiceMenu)
+                {
+                    Console.WriteLine("Här är alla de reparationer som erbjuds");
+                    Console.WriteLine($"{(int)MenuChoice.BasicService}. Basservice.");
+                    Console.WriteLine($"{(int)MenuChoice.StandardService}. Standardservice.");
+                    Console.WriteLine($"{(int)MenuChoice.PremiumService}. Premiumservice.");
+                    Console.WriteLine($"{(int)MenuChoice.EBikeService}. Elcykelservice.");
+                    Console.WriteLine($"{(int)MenuChoice.Back_ServiceMenu}. Backa.");
+                    userInput = Console.ReadLine();
+                    menuChoice = Convert.ToInt32(userInput);
+
+                    switch (menuChoice)
+                    {
+                        case 1:
+                            Console.WriteLine("Du har valt basservice.");
+
+                            bool chosenEBikeInput = EBikeCheck();
+
+                            var (chosenDate, chosenTime, additionalInfo) = GetDate(Service.BasicTime);
+
+                            chosenDate = chosenDate.Date.Add(chosenTime.ToTimeSpan());
+
+                            //Skapa ordern i en lista
+                            Order order = new Order(basicService, chosenDate, TimeSpan.FromMinutes(Service.BasicTime), chosenEBikeInput, additionalInfo);
+                            Console.WriteLine(order);
+
+                            order.ConfirmBooking();
+                            break;
+
+                        case 2:
+                            Console.WriteLine("Du har valt standardservice.");
+                            chosenEBikeInput = EBikeCheck();
+
+                            (chosenDate, chosenTime, additionalInfo) = GetDate(Service.StandardTime);
+
+                            chosenDate = chosenDate.Date.Add(chosenTime.ToTimeSpan());
+
+                            //Skapa ordern i en lista
+                            order = new Order(standardService, chosenDate, TimeSpan.FromMinutes(Service.StandardTime), chosenEBikeInput, additionalInfo);
+                            Console.WriteLine(order);
+
+                            order.ConfirmBooking();
+
+                            break;
+                        case 3:
+                            Console.WriteLine("Du har valt premiumservice.");
+                            chosenEBikeInput = EBikeCheck();
+
+                            (chosenDate, chosenTime, additionalInfo) = GetDate(Service.PremiumTime);
+
+                            chosenDate = chosenDate.Date.Add(chosenTime.ToTimeSpan());
+
+                            //Skapa ordern i en lista
+                            order = new Order(premiumService, chosenDate, TimeSpan.FromMinutes(Service.PremiumTime), chosenEBikeInput, additionalInfo);
+                            Console.WriteLine(order);
+
+                            order.ConfirmBooking();
+
+                            break;
+                        case 4:
+                            Console.WriteLine("Du har valt elcykelservice.");
+
+
+                            (chosenDate, chosenTime, additionalInfo) = GetDate(Service.EBikeTime);
+
+                            chosenDate = chosenDate.Date.Add(chosenTime.ToTimeSpan());
+
+                            //Skapa ordern i en lista
+                            order = new Order(eBikeService, chosenDate, TimeSpan.FromMinutes(Service.EBikeTime), false, additionalInfo);
+                            Console.WriteLine(order);
+
+                            order.ConfirmBooking();
+
+                            break;
+                        case 5:
+                            Console.WriteLine("Backa.");
+                            break;
+                        default:
+                            break;
+                    }
+                }
+
+            }
 
 
 
@@ -146,7 +170,7 @@ namespace GIK299_Projektet_Grupp11
             return false;
 
         }
-        private static (DateTime, TimeOnly) GetDate(int duration)
+        private static (DateTime, TimeOnly, string) GetDate(int duration)
         {
             //Skapar en lista med dagar som är möjliga att boka på.
             DateTime currentDate = new DateTime(DateTime.Now.Year, DateTime.Now.Month, DateTime.Now.Day);
@@ -205,8 +229,11 @@ namespace GIK299_Projektet_Grupp11
                 inputBookTime = Console.ReadLine();
             }
             chosenTime = bookableTimes[number - 1];
+            Console.WriteLine("Finns det något mer reparatören behöver veta?");
+            string additionalInfo = Console.ReadLine();
 
-            return (chosenDate, chosenTime);
+
+            return (chosenDate, chosenTime, additionalInfo);
         }
     }
 }

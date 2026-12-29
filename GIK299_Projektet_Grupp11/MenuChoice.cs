@@ -8,9 +8,10 @@ namespace GIK299_Projektet_Grupp11
     {
         //Huvudmeny
         SelectRepairs = 1,
-        ViewHistory = 2,
-        StaffLogin = 3,
-        Quit = 4,
+        RepairInfo = 2,
+        ViewHistory = 3,
+        StaffLogin = 4,
+        Quit = 5,
         
         //Reparationsmeny
         BasicService = 1,

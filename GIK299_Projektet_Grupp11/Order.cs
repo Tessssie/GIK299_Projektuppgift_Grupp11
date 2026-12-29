@@ -13,8 +13,9 @@ namespace GIK299_Projektet_Grupp11
         public DateTime OrderDate { get; set; }
         public TimeSpan Duration { get; set; }
         public bool EBikeAddition { get; set; }
+        public string AdditionalInfo { get; set; }
 
-        public Order(Service serviceType, DateTime orderDate, TimeSpan duration, bool eBikeAddition)
+        public Order(Service serviceType, DateTime orderDate, TimeSpan duration, bool eBikeAddition, string additionalInfo)
         {
             OrderIDCount++;
             OrderID = OrderIDCount;
@@ -23,6 +24,7 @@ namespace GIK299_Projektet_Grupp11
             OrderTime = TimeOnly.FromDateTime(OrderDate);
             Duration = duration;
             EBikeAddition = eBikeAddition;
+            AdditionalInfo = additionalInfo;
         }
 
         public override string ToString()
@@ -35,6 +37,11 @@ namespace GIK299_Projektet_Grupp11
             }
 
             return result;
+        }
+
+        public void ConfirmBooking()
+        {
+            Console.WriteLine($"Du har bokat {ServiceType.ServiceName}. {ServiceType.ShortDescription}\n- Datum: {OrderDate}.\n- Pris: {ServiceType.Cost} kronor.");
         }
     }
 }
