@@ -18,7 +18,14 @@ namespace GIK299_Projektet_Grupp11
         StandardService = 2,
         PremiumService = 3,
         EBikeService = 4,
-        Back_ServiceMenu = 5
+        BackServiceMenu = 5,
+        
+        //Personalmeny
+        TodaysOrders = 1,
+        ActiveOrders = 2,
+        AllOrders = 3,
+        WarehouseStatus = 4,
+        BackStaffMenu = 5,
 
     }
 }
