@@ -39,9 +39,9 @@ namespace GIK299_Projektet_Grupp11
 
             for (int i = 1; i < numberOfRows; i++)
             {
-                string[] row = File.ReadAllLines(warehousePath);
-                string[] column = row[i].Split(',');
-                WarehouseItem item = new WarehouseItem(Convert.ToInt32(column[0]), column[1], column[2], column[3], Convert.ToDecimal(column[4]), Convert.ToInt32(column[5]), TimeOnly.Parse(column[6]));
+                string[] rows = File.ReadAllLines(warehousePath);
+                string[] columns = rows[i].Split(';');
+                WarehouseItem item = new WarehouseItem(rows, columns);
                 Console.WriteLine(item);
             }
 
