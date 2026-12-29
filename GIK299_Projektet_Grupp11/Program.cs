@@ -13,8 +13,6 @@ namespace GIK299_Projektet_Grupp11
             //Menyvariabler
             int menuState = (int)MenuState.MainMenu;
 
-
-
             //Skapar de olika tjänsterna
             string description = "En snabb genomgång för att cykeln ska vara säker att använda.\n- Säkerhetskontroll av ram, gaffel, hjul och bromsar.\n- Justering av bromsar.\n- Justering av växlar.\n- Kontroll och pumpning av däck.\n- Smörjning av kedja.";
             string shortDescription = "Grundläggande säkerhetskontroll med justering av bromsar och växlar, pumpning av däck och smörjning av kedjan.";
@@ -30,6 +28,22 @@ namespace GIK299_Projektet_Grupp11
             Service eBikeService = new Service("Elcykeluppdatering", 500, TimeSpan.FromMinutes(Service.EBikeTime), description, shortDescription);
 
             List<Service> serviceList = new List<Service> { basicService, standardService, premiumService, eBikeService };
+
+            
+            string warehousePath = Path.Combine(AppContext.BaseDirectory,"VerkstadsLager.csv");
+            Console.WriteLine(warehousePath);
+
+            List<WarehouseItem> warehouse = new List<WarehouseItem>();
+
+            int numberOfRows = File.ReadAllLines(warehousePath).Length;
+
+            for (int i = 1; i < numberOfRows; i++)
+            {
+                string[] row = File.ReadAllLines(warehousePath);
+                string[] column = row[i].Split(',');
+                WarehouseItem item = new WarehouseItem(Convert.ToInt32(column[0]), column[1], column[2], column[3], Convert.ToDecimal(column[4]), Convert.ToInt32(column[5]), TimeOnly.Parse(column[6]));
+                Console.WriteLine(item);
+            }
 
             while (true)
             {

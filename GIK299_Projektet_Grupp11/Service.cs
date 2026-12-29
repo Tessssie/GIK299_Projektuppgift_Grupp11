@@ -24,5 +24,17 @@ namespace GIK299_Projektet_Grupp11
             Description = descripton;
             ShortDescription = shortDescription;
         }
+
+        public override string ToString()
+        {
+            string result = "";
+
+            foreach (var property in GetType().GetProperties())
+            {
+                result += $"{property.Name}: {property.GetValue(this)}\n";
+            }
+
+            return result;
+        }
     }
 }
