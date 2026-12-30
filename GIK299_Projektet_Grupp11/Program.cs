@@ -29,8 +29,8 @@ namespace GIK299_Projektet_Grupp11
 
             List<Service> serviceList = new List<Service> { basicService, standardService, premiumService, eBikeService };
 
-            
-            string warehousePath = Path.Combine(AppContext.BaseDirectory,"VerkstadsLager.csv");
+
+            string warehousePath = Path.Combine(AppContext.BaseDirectory, "VerkstadsLager.csv");
             Console.WriteLine(warehousePath);
 
             List<WarehouseItem> warehouse = new List<WarehouseItem>();
@@ -76,7 +76,7 @@ namespace GIK299_Projektet_Grupp11
                         break;
                     case (int)MenuChoice.StaffLogin:
                         menuState = (int)MenuState.ServiceMenu;
-                        
+
                         break;
 
                     default:
@@ -101,61 +101,75 @@ namespace GIK299_Projektet_Grupp11
 
                             bool chosenEBikeInput = EBikeCheck();
 
-                            var (chosenDate, chosenTime, name, additionalInfo) = GetDate(Service.BasicTime);
+                            var (chosenDate, chosenTime, name, additionalInfo) = GetDate(Service.BasicTime, orderList);
 
                             chosenDate = chosenDate.Date.Add(chosenTime.ToTimeSpan());
 
-                            //Skapa ordern i en lista
+                            //Skapar ordern
                             Order order = new Order(basicService, chosenDate, TimeSpan.FromMinutes(Service.BasicTime), chosenEBikeInput, name, additionalInfo);
-                            Console.WriteLine(order);
+                            //Console.WriteLine(order);
+
+                            //Lägger ordern i en lista
+                            orderList.Add(order);
 
                             order.ConfirmBooking();
+
+                            //Kontroll för att objektet är i listan
+                            for (int i = 0; i < orderList.Count; i++)
+                            {
+                                Console.WriteLine(orderList[i]);
+                            }
                             break;
 
                         case 2:
                             Console.WriteLine("Du har valt standardservice.");
                             chosenEBikeInput = EBikeCheck();
 
-                            (chosenDate, chosenTime, name, additionalInfo) = GetDate(Service.StandardTime);
+                            (chosenDate, chosenTime, name, additionalInfo) = GetDate(Service.StandardTime, orderList);
 
                             chosenDate = chosenDate.Date.Add(chosenTime.ToTimeSpan());
 
-                            //Skapa ordern i en lista
+                            //Skapar ordern
                             order = new Order(standardService, chosenDate, TimeSpan.FromMinutes(Service.StandardTime), chosenEBikeInput, name, additionalInfo);
-                            Console.WriteLine(order);
+                            //Console.WriteLine(order);
+
+                            //Lägger ordern i en lista
+                            orderList.Add(order);
 
                             order.ConfirmBooking();
-
                             break;
                         case 3:
                             Console.WriteLine("Du har valt premiumservice.");
                             chosenEBikeInput = EBikeCheck();
 
-                            (chosenDate, chosenTime, name, additionalInfo) = GetDate(Service.PremiumTime);
+                            (chosenDate, chosenTime, name, additionalInfo) = GetDate(Service.PremiumTime, orderList);
 
                             chosenDate = chosenDate.Date.Add(chosenTime.ToTimeSpan());
 
-                            //Skapa ordern i en lista
+                            //Skapar ordern
                             order = new Order(premiumService, chosenDate, TimeSpan.FromMinutes(Service.PremiumTime), chosenEBikeInput, name, additionalInfo);
-                            Console.WriteLine(order);
+                            //Console.WriteLine(order);
+
+                            //Lägger ordern i en lista
+                            orderList.Add(order);
 
                             order.ConfirmBooking();
-
                             break;
                         case 4:
                             Console.WriteLine("Du har valt elcykelservice.");
 
-
-                            (chosenDate, chosenTime, name, additionalInfo) = GetDate(Service.EBikeTime);
+                            (chosenDate, chosenTime, name, additionalInfo) = GetDate(Service.EBikeTime, orderList);
 
                             chosenDate = chosenDate.Date.Add(chosenTime.ToTimeSpan());
 
-                            //Skapa ordern i en lista
+                            //Skapar ordern
                             order = new Order(eBikeService, chosenDate, TimeSpan.FromMinutes(Service.EBikeTime), false, name, additionalInfo);
-                            Console.WriteLine(order);
+                            //Console.WriteLine(order);
+
+                            //Lägger ordern i en lista
+                            orderList.Add(order);
 
                             order.ConfirmBooking();
-
                             break;
                         case 5:
                             Console.WriteLine("Backa.");
@@ -167,11 +181,12 @@ namespace GIK299_Projektet_Grupp11
                 else if (menuState == (int)MenuState.StaffMenu)
                 {
                     Console.WriteLine("Välkommen till Personal Portalen");
-                    Console.WriteLine($"{(int)MenuChoice.BasicService}. ");
-                    Console.WriteLine($"{(int)MenuChoice.StandardService}. ");
-                    Console.WriteLine($"{(int)MenuChoice.PremiumService}. ");
-                    Console.WriteLine($"{(int)MenuChoice.EBikeService}. ");
-                    Console.WriteLine($"{(int)MenuChoice.BackServiceMenu}. ");
+                    Console.WriteLine($"{(int)MenuChoice.TodaysOrders}. Dagens bokningar. ");
+                    Console.WriteLine($"{(int)MenuChoice.ActiveOrders}. Aktiva bokningar. ");
+                    Console.WriteLine($"{(int)MenuChoice.AllOrders}. Alla bokningar. ");
+                    Console.WriteLine($"{(int)MenuChoice.WarehouseStatus}. Lagerstatus. ");
+                    Console.WriteLine($"{(int)MenuChoice.BackStaffMenu}. Backa. ");
+                    
                 }
             }
         }
@@ -192,12 +207,12 @@ namespace GIK299_Projektet_Grupp11
             return false;
 
         }
-        private static (DateTime, TimeOnly, string, string) GetDate(int duration)
+        private static (DateTime, TimeOnly, string, string) GetDate(int duration, List<Order> orderList)
         {
             //Skapar en lista med dagar som är möjliga att boka på.
             DateTime currentDate = new DateTime(DateTime.Now.Year, DateTime.Now.Month, DateTime.Now.Day);
             List<DateTime> bookableDate = new List<DateTime>();
-            
+
             for (int i = 0; i < 14; i++)
             {
                 DateTime date = currentDate.AddDays(i);
@@ -208,7 +223,7 @@ namespace GIK299_Projektet_Grupp11
 
                 bookableDate.Add(date);
             }
-            
+
             DateTime chosenDate = new DateTime();
             string inputBookDate = "";
             int number = 0;
@@ -232,8 +247,26 @@ namespace GIK299_Projektet_Grupp11
             for (int i = 0; i < availableTimes; i++)
             {
                 TimeOnly currentTime = startTime.AddMinutes(i * duration);
-                bookableTimes.Add(currentTime);
-                Console.WriteLine(currentTime);
+                bool availableTime = true;
+
+                //Gå igenom listan med ordrar och kontrollerar så ingen redan uppbokad tid skrivs ut.
+                foreach (Order order in orderList)
+                {
+                    DateTime endTime = order.OrderDate.Add(order.Duration);
+                    DateTime newStartTime = chosenDate.Add(currentTime.ToTimeSpan());
+                    DateTime newEndTime = newStartTime.AddMinutes(duration);
+
+                    if (newStartTime < endTime && newEndTime > order.OrderDate)
+                    {
+                        availableTime = false;
+                    }
+
+                }
+                if (availableTime)
+                {
+                    bookableTimes.Add(currentTime);
+                    Console.WriteLine(currentTime);
+                }
             }
 
             string inputBookTime = "";
@@ -251,17 +284,29 @@ namespace GIK299_Projektet_Grupp11
                 inputBookTime = Console.ReadLine();
             }
             chosenTime = bookableTimes[number - 1];
-            
-            // Skriv namn på kund
+
+            //Skriv namn på kund
             Console.WriteLine("Skriv för och efternamn tack");
             string name = Console.ReadLine();
-            
-            // Skriv mer info
+
+            //Skriv mer info
             Console.WriteLine("Finns det något mer reparatören behöver veta?");
             string additionalInfo = Console.ReadLine();
 
 
-            return (chosenDate, chosenTime, name, additionalInfo );
+            return (chosenDate, chosenTime, name, additionalInfo);
+        }
+
+        private static void ShowTodaysBookings(List<Order> orderList)
+        {
+            foreach (Order order in orderList)
+            {
+                Console.WriteLine("Dagens bokningar:");
+                if (DateTime.Today == order.OrderDate.Date)
+                {
+                    Console.WriteLine(order);
+                }
+            }
         }
     }
 }
