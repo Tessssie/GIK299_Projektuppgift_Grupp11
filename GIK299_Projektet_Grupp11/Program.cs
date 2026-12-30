@@ -72,7 +72,7 @@ namespace GIK299_Projektet_Grupp11
                         }
                         break;
                     case (int)MenuChoice.StaffLogin:
-                        menuState = (int)MenuState.ServiceMenu;
+                        menuState = (int)MenuState.StaffMenu;
 
 
                         break;
@@ -184,7 +184,17 @@ namespace GIK299_Projektet_Grupp11
                     Console.WriteLine($"{(int)MenuChoice.AllOrders}. Alla bokningar. ");
                     Console.WriteLine($"{(int)MenuChoice.WarehouseStatus}. Lagerstatus. ");
                     Console.WriteLine($"{(int)MenuChoice.BackStaffMenu}. Backa. ");
-                    
+                    userInput = Console.ReadLine();
+                    menuChoice = Convert.ToInt32(userInput);
+
+                    switch (menuChoice)
+                    {
+
+                        case (int)MenuChoice.TodaysOrders:
+                            ShowTodaysBookings(orderList);
+                            break;
+
+                    }
                 }
             }
         }
@@ -299,13 +309,21 @@ namespace GIK299_Projektet_Grupp11
 
         private static void ShowTodaysBookings(List<Order> orderList)
         {
+            Console.WriteLine("Dagens bokningar:");
+            bool hasBookings = false;
+
             foreach (Order order in orderList)
             {
-                Console.WriteLine("Dagens bokningar:");
                 if (DateTime.Today == order.OrderDate.Date)
                 {
+                    hasBookings = true;
                     Console.WriteLine(order);
                 }
+
+            }
+            if (!hasBookings)
+            {
+                Console.WriteLine("Det finns inga bokningar idag.");
             }
         }
     }
