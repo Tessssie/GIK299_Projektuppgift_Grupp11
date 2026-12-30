@@ -47,8 +47,8 @@ namespace GIK299_Projektet_Grupp11
             while (true)
             {
                 //Mainmeny
-                Console.WriteLine("Välkommen till cykelverkstaden.\nVänligen välj ett alternativ nedan.");
-                Console.WriteLine($"{(int)MenuChoice.SelectRepairs}. Välj reparation");
+                Console.WriteLine("\nVälkommen till cykelverkstaden.\nVänligen välj ett alternativ nedan.");
+                Console.WriteLine($"{(int)MenuChoice.SelectRepairs}. Boka reparation");
                 Console.WriteLine($"{(int)MenuChoice.RepairInfo}. Visa servicemeny");
                 Console.WriteLine($"{(int)MenuChoice.StaffLogin}. Personalinloggning");
                 Console.WriteLine($"{(int)MenuChoice.Quit}. Avsluta program.");
@@ -101,7 +101,7 @@ namespace GIK299_Projektet_Grupp11
 
                             chosenDate = chosenDate.Date.Add(chosenTime.ToTimeSpan());
 
-                            //Skapa ordern i en lista
+                            //Lägg till ordern i en lista
                             Order order = new Order(basicService, chosenDate, TimeSpan.FromMinutes(Service.BasicTime), chosenEBikeInput, name, additionalInfo);
                             Console.WriteLine(order);
 
@@ -116,7 +116,7 @@ namespace GIK299_Projektet_Grupp11
 
                             chosenDate = chosenDate.Date.Add(chosenTime.ToTimeSpan());
 
-                            //Skapa ordern i en lista
+                            //Lägg till ordern i en lista
                             order = new Order(standardService, chosenDate, TimeSpan.FromMinutes(Service.StandardTime), chosenEBikeInput, name, additionalInfo);
                             Console.WriteLine(order);
 
@@ -131,7 +131,7 @@ namespace GIK299_Projektet_Grupp11
 
                             chosenDate = chosenDate.Date.Add(chosenTime.ToTimeSpan());
 
-                            //Skapa ordern i en lista
+                            //Lägg till ordern i en lista
                             order = new Order(premiumService, chosenDate, TimeSpan.FromMinutes(Service.PremiumTime), chosenEBikeInput, name, additionalInfo);
                             Console.WriteLine(order);
 
@@ -146,7 +146,7 @@ namespace GIK299_Projektet_Grupp11
 
                             chosenDate = chosenDate.Date.Add(chosenTime.ToTimeSpan());
 
-                            //Skapa ordern i en lista
+                            //Lägg till ordern i en lista
                             order = new Order(eBikeService, chosenDate, TimeSpan.FromMinutes(Service.EBikeTime), false, name, additionalInfo);
                             Console.WriteLine(order);
 
@@ -171,7 +171,7 @@ namespace GIK299_Projektet_Grupp11
                 }
             }
         }
-        //Metod för val om elcykel.
+        //Metod för kontroll om det är en elcykel.
         private static bool EBikeCheck()
         {
             string eBikeInput = "";
@@ -256,8 +256,7 @@ namespace GIK299_Projektet_Grupp11
             Console.WriteLine("Finns det något mer reparatören behöver veta?");
             string additionalInfo = Console.ReadLine();
 
-
-            return (chosenDate, chosenTime, name, additionalInfo);
+            return (chosenDate, chosenTime, name, additionalInfo );
         }
     }
 }
