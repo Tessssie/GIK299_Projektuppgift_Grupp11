@@ -29,7 +29,6 @@ namespace GIK299_Projektet_Grupp11
 
             List<Service> serviceList = new List<Service> { basicService, standardService, premiumService, eBikeService };
 
-            
             string warehousePath = Path.Combine(AppContext.BaseDirectory,"VerkstadsLager.csv");
             Console.WriteLine(warehousePath);
 
@@ -51,12 +50,10 @@ namespace GIK299_Projektet_Grupp11
                 Console.WriteLine("Välkommen till cykelverkstaden.\nVänligen välj ett alternativ nedan.");
                 Console.WriteLine($"{(int)MenuChoice.SelectRepairs}. Välj reparation");
                 Console.WriteLine($"{(int)MenuChoice.RepairInfo}. Visa servicemeny");
-                Console.WriteLine($"{(int)MenuChoice.ViewHistory}. Se historik");
                 Console.WriteLine($"{(int)MenuChoice.StaffLogin}. Personalinloggning");
                 Console.WriteLine($"{(int)MenuChoice.Quit}. Avsluta program.");
                 string userInput = Console.ReadLine();
                 int menuChoice = Convert.ToInt32(userInput);
-
 
                 //Switch för de olika menyvalen.
                 switch (menuChoice)
@@ -72,11 +69,10 @@ namespace GIK299_Projektet_Grupp11
                         {
                             Console.WriteLine($"{serviceList[i].ServiceName}.\n{serviceList[i].Description}\n- Pris: {serviceList[i].Cost} kronor.\n\n ");
                         }
-
                         break;
                     case (int)MenuChoice.StaffLogin:
                         menuState = (int)MenuState.ServiceMenu;
-                        
+
                         break;
 
                     default:
@@ -197,7 +193,7 @@ namespace GIK299_Projektet_Grupp11
             //Skapar en lista med dagar som är möjliga att boka på.
             DateTime currentDate = new DateTime(DateTime.Now.Year, DateTime.Now.Month, DateTime.Now.Day);
             List<DateTime> bookableDate = new List<DateTime>();
-            
+
             for (int i = 0; i < 14; i++)
             {
                 DateTime date = currentDate.AddDays(i);
@@ -208,7 +204,7 @@ namespace GIK299_Projektet_Grupp11
 
                 bookableDate.Add(date);
             }
-            
+
             DateTime chosenDate = new DateTime();
             string inputBookDate = "";
             int number = 0;
@@ -251,17 +247,17 @@ namespace GIK299_Projektet_Grupp11
                 inputBookTime = Console.ReadLine();
             }
             chosenTime = bookableTimes[number - 1];
-            
+
             // Skriv namn på kund
             Console.WriteLine("Skriv för och efternamn tack");
             string name = Console.ReadLine();
-            
+
             // Skriv mer info
             Console.WriteLine("Finns det något mer reparatören behöver veta?");
             string additionalInfo = Console.ReadLine();
 
 
-            return (chosenDate, chosenTime, name, additionalInfo );
+            return (chosenDate, chosenTime, name, additionalInfo);
         }
     }
 }
