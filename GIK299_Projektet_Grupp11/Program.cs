@@ -48,15 +48,13 @@ namespace GIK299_Projektet_Grupp11
             while (true)
             {
                 //Mainmeny
-                Console.WriteLine("Välkommen till cykelverkstaden.\nVänligen välj ett alternativ nedan.");
-                Console.WriteLine($"{(int)MenuChoice.SelectRepairs}. Välj reparation");
+                Console.WriteLine("\nVälkommen till cykelverkstaden.\nVänligen välj ett alternativ nedan.");
+                Console.WriteLine($"{(int)MenuChoice.SelectRepairs}. Boka reparation");
                 Console.WriteLine($"{(int)MenuChoice.RepairInfo}. Visa servicemeny");
-                Console.WriteLine($"{(int)MenuChoice.ViewHistory}. Se historik");
                 Console.WriteLine($"{(int)MenuChoice.StaffLogin}. Personalinloggning");
                 Console.WriteLine($"{(int)MenuChoice.Quit}. Avsluta program.");
                 string userInput = Console.ReadLine();
                 int menuChoice = Convert.ToInt32(userInput);
-
 
                 //Switch för de olika menyvalen.
                 switch (menuChoice)
@@ -72,10 +70,10 @@ namespace GIK299_Projektet_Grupp11
                         {
                             Console.WriteLine($"{serviceList[i].ServiceName}.\n{serviceList[i].Description}\n- Pris: {serviceList[i].Cost} kronor.\n\n ");
                         }
-
                         break;
                     case (int)MenuChoice.StaffLogin:
                         menuState = (int)MenuState.ServiceMenu;
+
 
                         break;
 
@@ -190,7 +188,7 @@ namespace GIK299_Projektet_Grupp11
                 }
             }
         }
-        //Metod för val om elcykel.
+        //Metod för kontroll om det är en elcykel.
         private static bool EBikeCheck()
         {
             string eBikeInput = "";
@@ -213,6 +211,7 @@ namespace GIK299_Projektet_Grupp11
             DateTime currentDate = new DateTime(DateTime.Now.Year, DateTime.Now.Month, DateTime.Now.Day);
             List<DateTime> bookableDate = new List<DateTime>();
 
+
             for (int i = 0; i < 14; i++)
             {
                 DateTime date = currentDate.AddDays(i);
@@ -223,6 +222,7 @@ namespace GIK299_Projektet_Grupp11
 
                 bookableDate.Add(date);
             }
+
 
             DateTime chosenDate = new DateTime();
             string inputBookDate = "";

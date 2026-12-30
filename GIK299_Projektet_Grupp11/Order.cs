@@ -43,7 +43,18 @@ namespace GIK299_Projektet_Grupp11
 
         public void ConfirmBooking()
         {
-            Console.WriteLine($"Du har bokat {ServiceType.ServiceName}. {ServiceType.ShortDescription}\n- Datum: {OrderDate}.\n- Namn: {CustomerName}\n- Information: {AdditionalInfo}\n- Pris: {ServiceType.Cost} kronor.");
+            Console.WriteLine($"Du har bokat {ServiceType.ServiceName}. {ServiceType.ShortDescription}\n- Datum: {OrderDate}.\n- Namn: {CustomerName}\n- Information: {AdditionalInfo}\n- Grundpris: {ServiceType.Cost} kronor.");
+            
+            decimal totalPrice = ServiceType.Cost;
+
+            if (EBikeAddition)
+            {
+                totalPrice += 200;
+                ServiceType.Cost += 200;
+                Console.WriteLine("- Elcykeltillägg: 200 kronor.");
+            }
+
+            Console.WriteLine($"- Slutpris: {totalPrice} kronor.");
         }
     }
 }
