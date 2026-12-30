@@ -15,8 +15,7 @@ namespace GIK299_Projektet_Grupp11
         public TimeSpan Time { get; set; }
 
         public WarehouseItem(string[] rows, string[] columns)
-        {
-            //int articleNumber, string name, string type, string unit, decimal price, int amount, TimeOnly time
+        {       
             if (columns[0] != "")
             {
             ArticleNumber = Convert.ToInt32(columns[0]);
@@ -57,8 +56,6 @@ namespace GIK299_Projektet_Grupp11
             {
                 Time = TimeSpan.FromMinutes(0);
             }
-
-
         }
 
         public override string ToString()
@@ -72,7 +69,5 @@ namespace GIK299_Projektet_Grupp11
 
             return result;
         }
-
-
     }
 }
