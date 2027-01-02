@@ -61,7 +61,7 @@ namespace GIK299_Projektet_Grupp11
                     Console.WriteLine($"{(int)MenuChoice.SelectRepairs}. Boka reparation");
                     Console.WriteLine($"{(int)MenuChoice.RepairInfo}. Visa servicemeny");
                     Console.WriteLine($"{(int)MenuChoice.StaffLogin}. Personalinloggning");
-                    Console.WriteLine($"{(int)MenuChoice.Quit}. Avsluta program.");
+                    Console.WriteLine($"{(int)MenuChoice.Quit}. Avsluta program");
                
                     string userInput = Console.ReadLine();
                     int menuChoice = Convert.ToInt32(userInput);
@@ -86,7 +86,7 @@ namespace GIK299_Projektet_Grupp11
                             break;
                         
                         case (int)MenuChoice.Quit:
-                            
+                            return;
                             break;
                         default:
                             break;
@@ -98,11 +98,11 @@ namespace GIK299_Projektet_Grupp11
                 {
                     Console.WriteLine();
                     Console.WriteLine("Här är alla de reparationer som erbjuds");
-                    Console.WriteLine($"{(int)MenuChoice.BasicService}. Basservice.");
-                    Console.WriteLine($"{(int)MenuChoice.StandardService}. Standardservice.");
-                    Console.WriteLine($"{(int)MenuChoice.PremiumService}. Premiumservice.");
-                    Console.WriteLine($"{(int)MenuChoice.EBikeService}. Elcykelservice.");
-                    Console.WriteLine($"{(int)MenuChoice.BackServiceMenu}. Backa.");
+                    Console.WriteLine($"{(int)MenuChoice.BasicService}. Basservice");
+                    Console.WriteLine($"{(int)MenuChoice.StandardService}. Standardservice");
+                    Console.WriteLine($"{(int)MenuChoice.PremiumService}. Premiumservice");
+                    Console.WriteLine($"{(int)MenuChoice.EBikeService}. Elcykelservice");
+                    Console.WriteLine($"{(int)MenuChoice.BackServiceMenu}. Backa");
                     
                     string userInput = Console.ReadLine();
                     int menuChoice = Convert.ToInt32(userInput);
@@ -126,6 +126,8 @@ namespace GIK299_Projektet_Grupp11
                             orderList.Add(order);
 
                             order.ConfirmBooking();
+                            
+                            //menuState = (int)MenuState.MainMenu; //Tar användaren tillbaka till huvudmenyn.
 
                             //Kontroll för att objektet är i listan
                             for (int i = 0; i < orderList.Count; i++)
@@ -150,6 +152,8 @@ namespace GIK299_Projektet_Grupp11
                             orderList.Add(order);
 
                             order.ConfirmBooking();
+                            
+                            //menuState = (int)MenuState.MainMenu; //Tar användaren tillbaka till huvudmenyn.
                             break;
                         case (int)MenuChoice.PremiumService:
                             Console.WriteLine("Du har valt premiumservice.");
@@ -167,6 +171,8 @@ namespace GIK299_Projektet_Grupp11
                             orderList.Add(order);
 
                             order.ConfirmBooking();
+                            
+                            //menuState = (int)MenuState.MainMenu; //Tar användaren tillbaka till huvudmenyn.
                             break;
                         case (int)MenuChoice.EBikeService:
                             Console.WriteLine("Du har valt elcykelservice.");
@@ -183,6 +189,8 @@ namespace GIK299_Projektet_Grupp11
                             orderList.Add(order);
 
                             order.ConfirmBooking();
+                            
+                            //menuState = (int)MenuState.MainMenu; //Tar användaren tillbaka till huvudmenyn.
                             break;
                         case (int)MenuChoice.BackServiceMenu:
                             menuState = (int)MenuState.MainMenu;
