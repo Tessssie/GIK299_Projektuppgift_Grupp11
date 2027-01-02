@@ -8,23 +8,6 @@ namespace GIK299_Projektet_Grupp11
         static void Main(string[] args)
         {
             #region Variabler och Set Up
-            //Ordrar
-            List<Order> orderList = new List<Order>();
-            string orderPath = Path.Combine(AppContext.BaseDirectory, "Orders.csv");
-            Console.WriteLine(orderPath); // Ta bort denna debug line senare
-
-            int numberOfRows = File.ReadAllLines(orderPath).Length;
-            
-            for (int i = 0; i < numberOfRows; i++)
-            {
-                string[] rows = File.ReadAllLines(orderPath);
-                string[] columns = rows[i].Split(',');
-                Order order = new Order(rows, columns);
-            }
-
-            //Menyvariabler
-            int menuState = (int)MenuState.MainMenu;
-            
             #region Tjänster
             //Skapar de olika tjänsterna
             string description = "En snabb genomgång för att cykeln ska vara säker att använda.\n- Säkerhetskontroll av ram, gaffel, hjul och bromsar.\n- Justering av bromsar.\n- Justering av växlar.\n- Kontroll och pumpning av däck.\n- Smörjning av kedja.";
@@ -42,6 +25,24 @@ namespace GIK299_Projektet_Grupp11
 
             List<Service> serviceList = new List<Service> { basicService, standardService, premiumService, eBikeService };
             #endregion
+            
+            //Ordrar
+            List<Order> orderList = new List<Order>();
+            string orderPath = Path.Combine(AppContext.BaseDirectory, "Orders.csv");
+            Console.WriteLine(orderPath); // Ta bort denna debug line senare
+
+            int numberOfRows = File.ReadAllLines(orderPath).Length;
+            
+            for (int i = 1; i < numberOfRows; i++)
+            {
+                string[] rows = File.ReadAllLines(orderPath);
+                string[] columns = rows[i].Split(',');
+                Order order = new Order(columns, serviceList);
+                orderList.Add(order);
+            }
+
+            //Menyvariabler
+            int menuState = (int)MenuState.MainMenu;
 
             //Lager
             string warehousePath = Path.Combine(AppContext.BaseDirectory, "VerkstadsLager.csv");
@@ -391,6 +392,7 @@ namespace GIK299_Projektet_Grupp11
             }
             else
             {
+                Console.WriteLine();
                 Console.WriteLine("Alla bokningar:");
                 for (int i = 0; i < orderList.Count; i++)
                 {
@@ -423,11 +425,11 @@ namespace GIK299_Projektet_Grupp11
 
         private static void EditBooking(List<Order> orderList)
         {
-            Console.WriteLine("Select order using menu number or write back");
+            Console.WriteLine("Välj order genom att skriva meny nummer eller skriv backa" );
             string userInput = Console.ReadLine();
             int orderChoice = 0;
 
-            if (userInput.ToLower() == "back")
+            if (userInput.ToLower() == "backa" ||  userInput.ToLower() == "back")
             {
                 return;
             }
@@ -437,8 +439,18 @@ namespace GIK299_Projektet_Grupp11
                 {
                     if (i+1 == orderChoice)
                     {
-                        Console.WriteLine($"You have selected order:\n {orderList[i]}");
-                        Console.WriteLine($"Write Delete | Edit | Back");
+                        while (userInput.ToLower() != "backa")
+                        {
+                            Console.WriteLine();
+                            Console.WriteLine($"Order: {orderList[i]}");
+                            Console.WriteLine($"Skriv Info | Ändra | Ta Bort | Kvitto | Backa");
+                            userInput = Console.ReadLine();
+
+                            if (userInput.ToLower() == "info")
+                            {
+                                orderList[i].WriteOrderInfo();
+                            }
+                        }
                     }
                 }
             }

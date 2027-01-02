@@ -1,0 +1,4 @@
+OrderID,Status,ServiceName,OrderDate,OrderTime,Duration,EBikeAddition,CustomerName,AdditionalInfo
+1,0,Basservice,2027-01-04,08:00,30,false,Emma Larsson,Bakbromsen gnisslar
+2,1,Standarsservice,2027-01-04,09:00,60,true,Ali Hassan,Växlarna hoppar i uppförsbackar
+3,2,Premiumservice,2027-01-04,11:00,90,false,Sara Lind,Kontrollera hjullagren

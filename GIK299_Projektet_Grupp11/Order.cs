@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Globalization;
+using Microsoft.VisualBasic.FileIO;
 
 namespace GIK299_Projektet_Grupp11
 {
@@ -17,7 +19,8 @@ namespace GIK299_Projektet_Grupp11
         public string CustomerName { get; set; }
         public string AdditionalInfo { get; set; }
 
-        public Order(Service serviceType, DateTime orderDate, TimeSpan duration, bool eBikeAddition, string customerName, string additionalInfo)
+        public Order(Service serviceType, DateTime orderDate, TimeSpan duration, bool eBikeAddition,
+            string customerName, string additionalInfo)
         {
             OrderIDCount++;
             OrderID = OrderIDCount;
@@ -30,12 +33,13 @@ namespace GIK299_Projektet_Grupp11
             CustomerName = customerName;
             AdditionalInfo = additionalInfo;
         }
-        public Order(string[] rows, string[] columns)
+
+        public Order(string[] columns, List<Service> serviceList)
         {
             OrderIDCount++;
             if (columns[0] != "")
             {
-                OrderID = Convert.ToInt32(columns[0]);   
+                OrderID = Convert.ToInt32(columns[0]);
             }
             else
             {
@@ -44,19 +48,52 @@ namespace GIK299_Projektet_Grupp11
 
             if (columns[1] != "")
             {
-                var number = Convert.ToInt32(columns[1]);
-                Status = (OrderStatus)number;
+                var number = Convert.ToInt32(columns[1]); // Castar enum till int
+                Status = (OrderStatus)number; // Castar int till enum vilket går
             }
             else
             {
                 Status = OrderStatus.NotStarted;
             }
+            // Service
+            string serviceName = columns[2].Trim();
+            Service? selectedService = null;
 
-            ServiceType = columns[2];
-            OrderDate = columns[3];
-            OrderTime = columns[4];
-            Duration = columns[5];
-            EBikeAddition = columns[6];
+            foreach (Service service in serviceList)
+            {
+                if (service.ServiceName == serviceName)
+                {
+                    selectedService = service;
+                    break;
+                }
+            }
+
+            if (selectedService == null)
+            {
+                throw new FormatException($"Okänd tjänst: {serviceName}");
+            }
+
+            ServiceType = selectedService;
+            
+            //Time & Dates
+            DateOnly date = DateOnly.ParseExact(columns[3], "yyyy-MM-dd");
+            OrderTime = TimeOnly.Parse(columns[4]);
+            OrderDate = date.ToDateTime(OrderTime);
+
+            int minutes = int.Parse(columns[5]);
+            Duration = TimeSpan.FromMinutes(minutes);
+            
+            // El cykel tillägg
+            if (columns[6] != "")
+            {
+                EBikeAddition = bool.Parse(columns[6]);
+            }
+            else
+            {
+                EBikeAddition = false;
+            }
+            
+            // Namn och info
             CustomerName = columns[7];
             AdditionalInfo = columns[8];
         }
@@ -71,16 +108,34 @@ namespace GIK299_Projektet_Grupp11
                 result += $"{property.Name}: {property.GetValue(this)}\n";
             }
 
-            return result;1
+            return result;
             */
 
             return $"#{OrderID} - {CustomerName} - {ServiceType.ServiceName} - {OrderDate}";
         }
 
+        public void WriteOrderInfo()
+        {
+            Console.WriteLine();
+            Console.WriteLine($"Info för order #{OrderID} {CustomerName}:");
+            if (EBikeAddition)
+            {
+                Console.WriteLine($"- Serivce: {ServiceType.ServiceName} + Elcykel Tillägg");
+            }
+            else
+            {
+                Console.WriteLine($"- Serivce: {ServiceType.ServiceName}");
+            }
+            Console.WriteLine($"- Datum: {OrderDate}");
+            Console.WriteLine($"- Tidslängd: {Duration}");
+            Console.WriteLine($"- Information: {AdditionalInfo}");
+        }
+
         public void ConfirmBooking()
         {
-            Console.WriteLine($"Du har bokat {ServiceType.ServiceName}. {ServiceType.ShortDescription}\n- Datum: {OrderDate}.\n- Namn: {CustomerName}\n- Information: {AdditionalInfo}\n- Grundpris: {ServiceType.Cost} kronor.");
-            
+            Console.WriteLine(
+                $"Du har bokat {ServiceType.ServiceName}. {ServiceType.ShortDescription}\n- Datum: {OrderDate}.\n- Namn: {CustomerName}\n- Information: {AdditionalInfo}\n- Grundpris: {ServiceType.Cost} kronor.");
+
             decimal totalPrice = ServiceType.Cost;
 
             if (EBikeAddition)
