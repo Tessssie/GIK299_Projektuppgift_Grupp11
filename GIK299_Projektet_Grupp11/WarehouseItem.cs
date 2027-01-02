@@ -18,7 +18,7 @@ namespace GIK299_Projektet_Grupp11
         {       
             if (columns[0] != "")
             {
-            ArticleNumber = Convert.ToInt32(columns[0]);
+                ArticleNumber = Convert.ToInt32(columns[0]);
             }
             else
             {

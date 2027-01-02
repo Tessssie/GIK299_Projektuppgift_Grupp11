@@ -7,12 +7,14 @@ namespace GIK299_Projektet_Grupp11
     {
         static void Main(string[] args)
         {
+            #region Variabler och Set Up
             //Ordrar
             List<Order> orderList = new List<Order>();
 
             //Menyvariabler
             int menuState = (int)MenuState.MainMenu;
-
+            
+            #region Tjänster
             //Skapar de olika tjänsterna
             string description = "En snabb genomgång för att cykeln ska vara säker att använda.\n- Säkerhetskontroll av ram, gaffel, hjul och bromsar.\n- Justering av bromsar.\n- Justering av växlar.\n- Kontroll och pumpning av däck.\n- Smörjning av kedja.";
             string shortDescription = "Grundläggande säkerhetskontroll med justering av bromsar och växlar, pumpning av däck och smörjning av kedjan.";
@@ -28,10 +30,11 @@ namespace GIK299_Projektet_Grupp11
             Service eBikeService = new Service("Elcykeluppdatering", 500, TimeSpan.FromMinutes(Service.EBikeTime), description, shortDescription);
 
             List<Service> serviceList = new List<Service> { basicService, standardService, premiumService, eBikeService };
+            #endregion
 
-
+            //Lager
             string warehousePath = Path.Combine(AppContext.BaseDirectory, "VerkstadsLager.csv");
-            Console.WriteLine(warehousePath);
+            Console.WriteLine(warehousePath); // Ta bort denna debug line senare
 
             List<WarehouseItem> warehouse = new List<WarehouseItem>();
 
@@ -44,10 +47,13 @@ namespace GIK299_Projektet_Grupp11
                 WarehouseItem item = new WarehouseItem(rows, columns);
                 //Console.WriteLine(item);
             }
+            #endregion
 
+            #region Meny
             while (true)
             {
-                //Mainmeny
+                #region Huvudmeny
+                //Huvudmeny
                 Console.WriteLine("\nVälkommen till cykelverkstaden.\nVänligen välj ett alternativ nedan.");
                 Console.WriteLine($"{(int)MenuChoice.SelectRepairs}. Boka reparation");
                 Console.WriteLine($"{(int)MenuChoice.RepairInfo}. Visa servicemeny");
@@ -61,26 +67,28 @@ namespace GIK299_Projektet_Grupp11
                 {
                     case (int)MenuChoice.SelectRepairs:
                         menuState = (int)MenuState.ServiceMenu;
-
                         break;
+                    
                     case (int)MenuChoice.RepairInfo:
-
                         Console.WriteLine();
                         for (int i = 0; i < serviceList.Count; i++)
                         {
                             Console.WriteLine($"{serviceList[i].ServiceName}.\n{serviceList[i].Description}\n- Pris: {serviceList[i].Cost} kronor.\n\n ");
                         }
                         break;
+                    
                     case (int)MenuChoice.StaffLogin:
                         menuState = (int)MenuState.StaffMenu;
-
-
                         break;
-
+                    
+                    case (int)MenuChoice.Quit:
+                        
+                        break;
                     default:
                         break;
                 }
-
+                #endregion
+                #region Servicemenyn
                 if (menuState == (int)MenuState.ServiceMenu)
                 {
                     Console.WriteLine("Här är alla de reparationer som erbjuds");
@@ -176,6 +184,8 @@ namespace GIK299_Projektet_Grupp11
                             break;
                     }
                 }
+                #endregion
+                #region Personalmeny
                 else if (menuState == (int)MenuState.StaffMenu)
                 {
                     Console.WriteLine("Välkommen till Personal Portalen");
@@ -196,7 +206,9 @@ namespace GIK299_Projektet_Grupp11
 
                     }
                 }
+                #endregion
             }
+            #endregion
         }
         //Metod för kontroll om det är en elcykel.
         private static bool EBikeCheck()
@@ -217,11 +229,11 @@ namespace GIK299_Projektet_Grupp11
         }
         private static (DateTime, TimeOnly, string, string) GetDate(int duration, List<Order> orderList)
         {
-            //Skapar en lista med dagar som är möjliga att boka på.
+            #region Välj Datum
+            //Skapar lista med möjliga datum att boka på och denna section väljder datum.
             DateTime currentDate = new DateTime(DateTime.Now.Year, DateTime.Now.Month, DateTime.Now.Day);
             List<DateTime> bookableDate = new List<DateTime>();
-
-
+            
             for (int i = 0; i < 14; i++)
             {
                 DateTime date = currentDate.AddDays(i);
@@ -232,8 +244,6 @@ namespace GIK299_Projektet_Grupp11
 
                 bookableDate.Add(date);
             }
-
-
             DateTime chosenDate = new DateTime();
             string inputBookDate = "";
             int number = 0;
@@ -248,7 +258,9 @@ namespace GIK299_Projektet_Grupp11
                 inputBookDate = Console.ReadLine();
             }
             chosenDate = bookableDate[number - 1];
+            #endregion
 
+            #region Välj Tid
             //Lista ut lediga tider på den valda dagen
             List<TimeOnly> bookableTimes = new List<TimeOnly>();
             TimeOnly startTime = new TimeOnly(8, 0);
@@ -294,7 +306,8 @@ namespace GIK299_Projektet_Grupp11
                 inputBookTime = Console.ReadLine();
             }
             chosenTime = bookableTimes[number - 1];
-
+            #endregion
+            
             //Skriv namn på kund
             Console.WriteLine("Skriv för och efternamn tack");
             string name = Console.ReadLine();
@@ -306,7 +319,7 @@ namespace GIK299_Projektet_Grupp11
 
             return (chosenDate, chosenTime, name, additionalInfo);
         }
-
+        
         private static void ShowTodaysBookings(List<Order> orderList)
         {
             Console.WriteLine("Dagens bokningar:");
