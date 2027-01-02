@@ -412,14 +412,23 @@ namespace GIK299_Projektet_Grupp11
             else
             {
                 Console.WriteLine("Icke klara bokningar:");
-            
+
+                List<Order> filteredOrderList = new List<Order>();
+
                 foreach (Order order in orderList)
                 {
                     if (order.Status == OrderStatus.InProgress || order.Status == OrderStatus.NotStarted)
                     {
-                        Console.WriteLine(order);
+                        filteredOrderList.Add(order);
                     }
                 }
+                
+                for (int i = 0; i < filteredOrderList.Count; i++)
+                {
+                    Console.WriteLine($"{i+1}. {filteredOrderList[i]}");
+                }
+                
+                EditBooking(filteredOrderList);
             }
         }
 
@@ -444,11 +453,26 @@ namespace GIK299_Projektet_Grupp11
                             Console.WriteLine();
                             Console.WriteLine($"Order: {orderList[i]}");
                             Console.WriteLine($"Skriv Info | Ändra | Ta Bort | Kvitto | Backa");
+                            
                             userInput = Console.ReadLine();
 
-                            if (userInput.ToLower() == "info")
+                            switch (userInput)
                             {
-                                orderList[i].WriteOrderInfo();
+                                case "info":
+                                    orderList[i].WriteOrderInfo();
+                                    break;
+                                
+                                case "ändra":
+                                    
+                                    break;
+                                
+                                case "kvitto":
+                                    
+                                    break;
+                                
+                                case "ta bort":
+                                    
+                                    break;
                             }
                         }
                     }

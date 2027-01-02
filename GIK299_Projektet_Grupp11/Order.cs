@@ -111,13 +111,49 @@ namespace GIK299_Projektet_Grupp11
             return result;
             */
 
-            return $"#{OrderID} - {CustomerName} - {ServiceType.ServiceName} - {OrderDate}";
+            string statusText = "";
+            if (Status == OrderStatus.NotStarted)
+            {
+                statusText = "Ej påbörjad";
+            }
+            else if (Status == OrderStatus.InProgress)
+            {
+                statusText = "Påbörjad";
+            }
+            else if (Status == OrderStatus.Completed)
+            {
+                statusText = "Avklarad";
+            }
+            else if (Status == OrderStatus.Cancelled)
+            {
+                statusText = "Avbruten";
+            }
+
+            return $"#{OrderID} - {CustomerName} - {ServiceType.ServiceName} - {OrderDate} - {statusText}";
         }
 
         public void WriteOrderInfo()
         {
             Console.WriteLine();
             Console.WriteLine($"Info för order #{OrderID} {CustomerName}:");
+            
+            if (Status == OrderStatus.NotStarted)
+            {
+                Console.WriteLine($"- Status: Ej påbörjad");
+            }
+            else if (Status == OrderStatus.InProgress)
+            {
+                Console.WriteLine($"- Status: Påbörjad");
+            }
+            else if (Status == OrderStatus.Completed)
+            {
+                Console.WriteLine($"- Status: Avklarad");
+            }
+            else if (Status == OrderStatus.Cancelled)
+            {
+                Console.WriteLine($"- Status: Avbruten");
+            }
+            
             if (EBikeAddition)
             {
                 Console.WriteLine($"- Serivce: {ServiceType.ServiceName} + Elcykel Tillägg");
