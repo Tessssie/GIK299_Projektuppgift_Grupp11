@@ -8,6 +8,7 @@ namespace GIK299_Projektet_Grupp11
     {
         static int OrderIDCount = 0;
         public int OrderID { get; set; }
+        public OrderStatus Status { get; set; }
         public Service ServiceType { get; set; }
         public DateTime OrderDate { get; set; }
         public TimeOnly OrderTime { get; set; }
@@ -20,6 +21,7 @@ namespace GIK299_Projektet_Grupp11
         {
             OrderIDCount++;
             OrderID = OrderIDCount;
+            Status = OrderStatus.NotStarted;
             ServiceType = serviceType;
             OrderDate = orderDate;
             OrderTime = TimeOnly.FromDateTime(OrderDate);
@@ -28,9 +30,40 @@ namespace GIK299_Projektet_Grupp11
             CustomerName = customerName;
             AdditionalInfo = additionalInfo;
         }
+        public Order(string[] rows, string[] columns)
+        {
+            OrderIDCount++;
+            if (columns[0] != "")
+            {
+                OrderID = Convert.ToInt32(columns[0]);   
+            }
+            else
+            {
+                OrderID = OrderIDCount;
+            }
+
+            if (columns[1] != "")
+            {
+                var number = Convert.ToInt32(columns[1]);
+                Status = (OrderStatus)number;
+            }
+            else
+            {
+                Status = OrderStatus.NotStarted;
+            }
+
+            ServiceType = columns[2];
+            OrderDate = columns[3];
+            OrderTime = columns[4];
+            Duration = columns[5];
+            EBikeAddition = columns[6];
+            CustomerName = columns[7];
+            AdditionalInfo = columns[8];
+        }
 
         public override string ToString()
         {
+            /* Skriver ut alla properties.
             string result = "";
 
             foreach (var property in GetType().GetProperties())
@@ -38,7 +71,10 @@ namespace GIK299_Projektet_Grupp11
                 result += $"{property.Name}: {property.GetValue(this)}\n";
             }
 
-            return result;
+            return result;1
+            */
+
+            return $"#{OrderID} - {CustomerName} - {ServiceType.ServiceName} - {OrderDate}";
         }
 
         public void ConfirmBooking()

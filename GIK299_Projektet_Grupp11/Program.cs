@@ -10,6 +10,17 @@ namespace GIK299_Projektet_Grupp11
             #region Variabler och Set Up
             //Ordrar
             List<Order> orderList = new List<Order>();
+            string orderPath = Path.Combine(AppContext.BaseDirectory, "Orders.csv");
+            Console.WriteLine(orderPath); // Ta bort denna debug line senare
+
+            int numberOfRows = File.ReadAllLines(orderPath).Length;
+            
+            for (int i = 0; i < numberOfRows; i++)
+            {
+                string[] rows = File.ReadAllLines(orderPath);
+                string[] columns = rows[i].Split(',');
+                Order order = new Order(rows, columns);
+            }
 
             //Menyvariabler
             int menuState = (int)MenuState.MainMenu;
@@ -38,7 +49,7 @@ namespace GIK299_Projektet_Grupp11
 
             List<WarehouseItem> warehouse = new List<WarehouseItem>();
 
-            int numberOfRows = File.ReadAllLines(warehousePath).Length;
+            numberOfRows = File.ReadAllLines(warehousePath).Length;
 
             for (int i = 1; i < numberOfRows; i++)
             {
@@ -219,6 +230,17 @@ namespace GIK299_Projektet_Grupp11
                         case (int)MenuChoice.TodaysOrders:
                             ShowTodaysBookings(orderList);
                             break;
+                        case (int)MenuChoice.ActiveOrders:
+                            ShowActiveBookings(orderList);
+                            break;
+                        case (int)MenuChoice.WarehouseStatus:
+                            
+                            break;
+                        case (int)MenuChoice.AllOrders:
+                            ShowAllBookings(orderList);
+                            
+                            
+                            break;
                         case (int)MenuChoice.BackStaffMenu:
                             menuState = (int)MenuState.MainMenu;
                             break;
@@ -231,6 +253,7 @@ namespace GIK299_Projektet_Grupp11
             #endregion
         }
         //Metod för kontroll om det är en elcykel.
+        #region Create Order
         private static bool EBikeCheck()
         {
             string eBikeInput = "";
@@ -247,6 +270,7 @@ namespace GIK299_Projektet_Grupp11
             return false;
 
         }
+
         private static (DateTime, TimeOnly, string, string) GetDate(int duration, List<Order> orderList)
         {
             #region Välj Datum
@@ -339,7 +363,7 @@ namespace GIK299_Projektet_Grupp11
 
             return (chosenDate, chosenTime, name, additionalInfo);
         }
-        
+        #endregion
         private static void ShowTodaysBookings(List<Order> orderList)
         {
             Console.WriteLine("Dagens bokningar:");
@@ -357,6 +381,66 @@ namespace GIK299_Projektet_Grupp11
             if (!hasBookings)
             {
                 Console.WriteLine("Det finns inga bokningar idag.");
+            }
+        }
+        private static void ShowAllBookings(List<Order> orderList)
+        {
+            if (orderList.Count <= 0)
+            {
+                Console.WriteLine("Det finns inga bokningar i systemet.");
+            }
+            else
+            {
+                Console.WriteLine("Alla bokningar:");
+                for (int i = 0; i < orderList.Count; i++)
+                {
+                    Console.WriteLine($"{i+1}. {orderList[i]}");
+                }
+                
+                EditBooking(orderList);
+            }
+        }
+        
+        private static void ShowActiveBookings(List<Order> orderList)
+        {
+            if (orderList.Count <= 0)
+            {
+                Console.WriteLine("Det finns inga bokningar i systemet.");
+            }
+            else
+            {
+                Console.WriteLine("Icke klara bokningar:");
+            
+                foreach (Order order in orderList)
+                {
+                    if (order.Status == OrderStatus.InProgress || order.Status == OrderStatus.NotStarted)
+                    {
+                        Console.WriteLine(order);
+                    }
+                }
+            }
+        }
+
+        private static void EditBooking(List<Order> orderList)
+        {
+            Console.WriteLine("Select order using menu number or write back");
+            string userInput = Console.ReadLine();
+            int orderChoice = 0;
+
+            if (userInput.ToLower() == "back")
+            {
+                return;
+            }
+            else if (int.TryParse(userInput, out orderChoice))
+            {
+                for (int i = 0; i <  orderList.Count; i++)
+                {
+                    if (i+1 == orderChoice)
+                    {
+                        Console.WriteLine($"You have selected order:\n {orderList[i]}");
+                        Console.WriteLine($"Write Delete | Edit | Back");
+                    }
+                }
             }
         }
     }
