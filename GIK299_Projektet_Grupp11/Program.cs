@@ -53,56 +53,63 @@ namespace GIK299_Projektet_Grupp11
             while (true)
             {
                 #region Huvudmeny
-                //Huvudmeny
-                Console.WriteLine("\nVälkommen till cykelverkstaden.\nVänligen välj ett alternativ nedan.");
-                Console.WriteLine($"{(int)MenuChoice.SelectRepairs}. Boka reparation");
-                Console.WriteLine($"{(int)MenuChoice.RepairInfo}. Visa servicemeny");
-                Console.WriteLine($"{(int)MenuChoice.StaffLogin}. Personalinloggning");
-                Console.WriteLine($"{(int)MenuChoice.Quit}. Avsluta program.");
-                string userInput = Console.ReadLine();
-                int menuChoice = Convert.ToInt32(userInput);
-
-                //Switch för de olika menyvalen.
-                switch (menuChoice)
+                if (menuState == (int)MenuState.MainMenu)
                 {
-                    case (int)MenuChoice.SelectRepairs:
-                        menuState = (int)MenuState.ServiceMenu;
-                        break;
-                    
-                    case (int)MenuChoice.RepairInfo:
-                        Console.WriteLine();
-                        for (int i = 0; i < serviceList.Count; i++)
-                        {
-                            Console.WriteLine($"{serviceList[i].ServiceName}.\n{serviceList[i].Description}\n- Pris: {serviceList[i].Cost} kronor.\n\n ");
-                        }
-                        break;
-                    
-                    case (int)MenuChoice.StaffLogin:
-                        menuState = (int)MenuState.StaffMenu;
-                        break;
-                    
-                    case (int)MenuChoice.Quit:
+                    //Huvudmeny
+                    Console.WriteLine();
+                    Console.WriteLine("\nVälkommen till cykelverkstaden.\nVänligen välj ett alternativ nedan.");
+                    Console.WriteLine($"{(int)MenuChoice.SelectRepairs}. Boka reparation");
+                    Console.WriteLine($"{(int)MenuChoice.RepairInfo}. Visa servicemeny");
+                    Console.WriteLine($"{(int)MenuChoice.StaffLogin}. Personalinloggning");
+                    Console.WriteLine($"{(int)MenuChoice.Quit}. Avsluta program.");
+               
+                    string userInput = Console.ReadLine();
+                    int menuChoice = Convert.ToInt32(userInput);
+
+                    //Switch för de olika menyvalen.
+                    switch (menuChoice)
+                    {
+                        case (int)MenuChoice.SelectRepairs:
+                            menuState = (int)MenuState.ServiceMenu;
+                            break;
                         
-                        break;
-                    default:
-                        break;
+                        case (int)MenuChoice.RepairInfo:
+                            Console.WriteLine();
+                            for (int i = 0; i < serviceList.Count; i++)
+                            {
+                                Console.WriteLine($"{serviceList[i].ServiceName}.\n{serviceList[i].Description}\n- Pris: {serviceList[i].Cost} kronor.\n\n ");
+                            }
+                            break;
+                        
+                        case (int)MenuChoice.StaffLogin:
+                            menuState = (int)MenuState.StaffMenu;
+                            break;
+                        
+                        case (int)MenuChoice.Quit:
+                            
+                            break;
+                        default:
+                            break;
+                    }
                 }
                 #endregion
                 #region Servicemenyn
-                if (menuState == (int)MenuState.ServiceMenu)
+                else if (menuState == (int)MenuState.ServiceMenu)
                 {
+                    Console.WriteLine();
                     Console.WriteLine("Här är alla de reparationer som erbjuds");
                     Console.WriteLine($"{(int)MenuChoice.BasicService}. Basservice.");
                     Console.WriteLine($"{(int)MenuChoice.StandardService}. Standardservice.");
                     Console.WriteLine($"{(int)MenuChoice.PremiumService}. Premiumservice.");
                     Console.WriteLine($"{(int)MenuChoice.EBikeService}. Elcykelservice.");
                     Console.WriteLine($"{(int)MenuChoice.BackServiceMenu}. Backa.");
-                    userInput = Console.ReadLine();
-                    menuChoice = Convert.ToInt32(userInput);
+                    
+                    string userInput = Console.ReadLine();
+                    int menuChoice = Convert.ToInt32(userInput);
 
                     switch (menuChoice)
                     {
-                        case 1:
+                        case (int)MenuChoice.BasicService:
                             Console.WriteLine("Du har valt basservice.");
 
                             bool chosenEBikeInput = EBikeCheck();
@@ -127,7 +134,7 @@ namespace GIK299_Projektet_Grupp11
                             }
                             break;
 
-                        case 2:
+                        case (int)MenuChoice.StandardService:
                             Console.WriteLine("Du har valt standardservice.");
                             chosenEBikeInput = EBikeCheck();
 
@@ -144,7 +151,7 @@ namespace GIK299_Projektet_Grupp11
 
                             order.ConfirmBooking();
                             break;
-                        case 3:
+                        case (int)MenuChoice.PremiumService:
                             Console.WriteLine("Du har valt premiumservice.");
                             chosenEBikeInput = EBikeCheck();
 
@@ -161,7 +168,7 @@ namespace GIK299_Projektet_Grupp11
 
                             order.ConfirmBooking();
                             break;
-                        case 4:
+                        case (int)MenuChoice.EBikeService:
                             Console.WriteLine("Du har valt elcykelservice.");
 
                             (chosenDate, chosenTime, name, additionalInfo) = GetDate(Service.EBikeTime, orderList);
@@ -177,8 +184,8 @@ namespace GIK299_Projektet_Grupp11
 
                             order.ConfirmBooking();
                             break;
-                        case 5:
-                            Console.WriteLine("Backa.");
+                        case (int)MenuChoice.BackServiceMenu:
+                            menuState = (int)MenuState.MainMenu;
                             break;
                         default:
                             break;
@@ -188,22 +195,27 @@ namespace GIK299_Projektet_Grupp11
                 #region Personalmeny
                 else if (menuState == (int)MenuState.StaffMenu)
                 {
+                    Console.WriteLine();
                     Console.WriteLine("Välkommen till Personal Portalen");
                     Console.WriteLine($"{(int)MenuChoice.TodaysOrders}. Dagens bokningar. ");
                     Console.WriteLine($"{(int)MenuChoice.ActiveOrders}. Aktiva bokningar. ");
                     Console.WriteLine($"{(int)MenuChoice.AllOrders}. Alla bokningar. ");
                     Console.WriteLine($"{(int)MenuChoice.WarehouseStatus}. Lagerstatus. ");
                     Console.WriteLine($"{(int)MenuChoice.BackStaffMenu}. Backa. ");
-                    userInput = Console.ReadLine();
-                    menuChoice = Convert.ToInt32(userInput);
+                    
+                    string userInput = Console.ReadLine();
+                    int menuChoice = Convert.ToInt32(userInput);
 
                     switch (menuChoice)
                     {
-
                         case (int)MenuChoice.TodaysOrders:
                             ShowTodaysBookings(orderList);
                             break;
-
+                        case (int)MenuChoice.BackStaffMenu:
+                            menuState = (int)MenuState.MainMenu;
+                            break;
+                        default:
+                            break;
                     }
                 }
                 #endregion
